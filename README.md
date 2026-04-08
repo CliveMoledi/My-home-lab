@@ -1,35 +1,49 @@
-ARM64_SEC_LAB🛡️
+# 🛡️ ARM64\_SEC\_LAB
 
-LAB ENVIRONMENT: Isolated Subnet (192.168.128.0/24)
-HARDWARE: Apple Silicon (Mac)
-TOOLS: UTM / Kali Linux / Metasploitable 2
+**LAB ENVIRONMENT:** Isolated Subnet `192.168.128.0/24`  
+**HARDWARE:** Apple Silicon (Mac)  
+**TOOLS:** UTM / Kali Linux / Metasploitable 2
+
+-----
+
+### 01\. NETWORK SETUP
+
+I configured a **Host-Only** network in UTM to prevent any traffic from leaving the VM or touching the internet. This creates a safe sandbox for testing vulnerabilities without risking the host machine.
+
+  <img src="https://github.com/user-attachments/assets/1817af38-cf34-48e7-9511-300bee1753a4" alt="Network Isolation Setting" width="50%" />
 
 
-01. NETWORK SETUP
-I configured a Host-Only network in UTM to prevent any traffic from leaving the VM or touching the internet. This creates a safe sandbox for testing vulnerabilities without risking the host machine.
+### 02\. INFRASTRUCTURE
 
+  * **Target:** Metasploitable (x86\_64 emulated on ARM)
+    <img width="832" height="552" alt="Screenshot 2026-04-08 at 16 56 45" src="https://github.com/user-attachments/assets/16ef56ca-c5b1-45bb-86af-6097f3d8a9cd" />
 
+  * **Attacker:** Kali Linux (Native ARM64)
+    <img width="1350" height="926" alt="Screenshot 2026-04-08 at 16 59 43" src="https://github.com/user-attachments/assets/43067797-10fc-4705-b834-8c699ac0722a" />
 
-02. INFRASTRUCTURE
-The target machine (Metasploitable) is running x86_64 architecture emulated on ARM. The attacker machine (Kali) is running natively.
+    
 
+### 03\. TARGET ENUMERATION
 
-03. TARGET ENUMERATION
 Confirmed connection between machines and ran a version scan to find open ports on the target.
 
-TARGET IP: 192.168.128.3
-COMMAND: nmap -sV 192.168.128.3
+> **TARGET IP:** `192.168.128.3`  
+> **COMMAND:** `nmap -sV 192.168.128.3`
 
-SCAN RESULTS:
-<img width="562" height="565" alt="Screenshot 2026-04-08 at 16 32 08" src="https://github.com/user-attachments/assets/c0345bfd-0961-4b17-8295-f4d71b06aaee" />
+**SCAN RESULTS:**
+
+<img width="565" height="567" alt="Screenshot 2026-04-08 at 16 35 31" src="https://github.com/user-attachments/assets/69c9caab-cf00-4e7e-9d68-a50baf9cec8d" />
 
 
+### 04\. VULNERABILITY ASSESSMENT
 
-04. VULNERABILITY ASSESSMENT
 Found three high-risk entries that allow for immediate system takeover:
-- Port 21: vsftpd 2.3.4 (Backdoored version)
-- Port 1524: Bindshell (Direct root access)
-- Port 6667: UnrealIRCd (Remote Code Execution)
 
+  * **Port 21:** `vsftpd 2.3.4` (Backdoored version)
+  * **Port 1524:** `Bindshell` (Direct root access)
+  * **Port 6667:** `UnrealIRCd` (Remote Code Execution)
 
-Clive Moledi // April 2026
+-----
+
+**Clive Moledi** // April 2026
+
