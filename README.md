@@ -1,4 +1,4 @@
-#Purple team lab 🛡️
+# Purple team lab 🛡️
 
 **LAB ENVIRONMENT:** Isolated Subnet `192.168.128.0/24`  
 **HARDWARE:** Apple Silicon (Mac)  
