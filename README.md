@@ -1,4 +1,4 @@
-# 🛡️ ARM64\_SEC\_LAB
+#Purple team lab 🛡️
 
 **LAB ENVIRONMENT:** Isolated Subnet `192.168.128.0/24`  
 **HARDWARE:** Apple Silicon (Mac)  
