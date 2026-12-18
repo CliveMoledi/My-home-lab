@@ -54,6 +54,7 @@ Found three high-risk entries that allow for immediate system takeover:
   * **Port 6667:** `UnrealIRCd` (Remote Code Execution)
 
 -----
-
+Overall, this lab gave me hands-on experience setting up an isolated, host-only virtual network in UTM and running Kali Linux alongside Metasploitable 2. By using **Nmap** (`nmap -sV`) for port scanning and service enumeration, I was able to spot critical vulnerabilities like `vsftpd 2.3.4`, `Bindshell`, and `UnrealIRCd` in a safe, controlled environment. Documenting the process on GitHub helped tie everything together into a clear walkthrough, and it serves as a solid foundation that I can build on by adding log monitoring and defensive detection rules next.
+-----
 **Clive Moledi** // April 2026
 
