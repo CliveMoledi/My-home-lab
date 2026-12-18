@@ -1,5 +1,15 @@
 # Purple team lab 🛡️
 
+# Skills
+
+* Isolated host-only lab setup in UTM
+* Virtualization with Kali Linux and Metasploitable 2
+* Inter-VM network connectivity testing
+* Port scanning & service enumeration with **Nmap** (`nmap -sV`)
+* Identifying critical vulnerabilities (`vsftpd`, `Bindshell`, `UnrealIRCd`)
+* GitHub documentation & reporting
+
+
 **LAB ENVIRONMENT:** Isolated Subnet `192.168.128.0/24`  
 **HARDWARE:** Apple Silicon (Mac)  
 **TOOLS:** UTM / Kali Linux / Metasploitable 2
